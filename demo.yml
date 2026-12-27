@@ -1,0 +1,17 @@
+
+---
+- name: Deploy HTML Website
+  hosts: localhost
+  connection: local
+  become: yes
+
+  tasks:
+    - name: Start website container
+      community.docker.docker_container:
+        name: mywebsite
+        image: mywebsite
+        state: started
+        restart_policy: always
+        published_ports:
+          - "80:80"
+
